@@ -8,7 +8,7 @@ Panneau d’administration Linux auto-hébergé d’Avenzia Group. Visualisez l�
 
 ## Installation
 
-Vérifiez la présence de la [préversion signée](https://github.com/AvenziaPanel/AvenziaPanel-Releases/releases/tag/v0.0.1-beta) avant de lancer le script. Prévoyez un accès sudo, curl, IPv4, le port TCP 8443 disponible et un accès HTTPS sortant.
+Vérifiez la présence de la [préversion signée](https://github.com/AvenziaPanel/AvenziaPanel-Releases/releases/tag/v0.0.1-beta.1) avant de lancer le script. Prévoyez un accès sudo, curl, IPv4, le port TCP 8443 disponible et un accès HTTPS sortant.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AvenziaPanel/AvenziaPanel-Releases/main/install.sh | sudo bash

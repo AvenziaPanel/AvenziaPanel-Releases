@@ -53,7 +53,7 @@ if [[ ! -s $etc/key.pem && ! -s $etc/cert.pem ]]; then
 fi
 chown root:avenziapanel "$etc/"{key,cert}.pem "$etc/panel.env"
 chmod 640 "$etc/"{key,cert}.pem "$etc/panel.env"
-url="https://github.com/$ORG/AvenziaPanel-Releases/releases/download/v0.0.1-beta"
+url="https://github.com/$ORG/AvenziaPanel-Releases/releases/download/v0.0.1-beta.1"
 stage=$(mktemp -d "$base/bootstrap.XXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
 (

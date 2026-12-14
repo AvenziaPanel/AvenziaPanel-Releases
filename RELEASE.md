@@ -1,6 +1,8 @@
-## Première bêta publique
+## Correctif de connexion · 0.0.1-beta.1
 
-Avenzia Group propose une première version d’évaluation de son panel Linux auto-hébergé. Cette préversion est destinée aux essais sur un VPS isolé. Sauvegardez vos données avant installation.
+Cette préversion corrige la lecture des cookies de session transmis sur plusieurs en-têtes. L’interface confirme maintenant la session avant de quitter la page de connexion. Si le navigateur ne renvoie pas le cookie, le formulaire donne une indication au lieu de renvoyer en boucle vers la connexion.
+
+Le canal Beta reçoit cette mise à jour automatiquement. Pour la lancer immédiatement, utilisez `sudo avenziapanel update` puis rechargez la page. Connectez-vous avec votre mot de passe habituel. Aucune nouvelle activation ni modification de la base n’est nécessaire.
 
 ### Fonctionnalités
 
