@@ -45,7 +45,21 @@ Remplacer /etc/avenziapanel/cert.pem par la chaîne PEM complète et key.pem par
 
 Vérifier `sudo ss -ltnp`, `sudo systemctl status avenziapanel`, `sudo journalctl -u avenziapanel -n 50` et `curl -kfsS https://127.0.0.1:8443/health` localement. Un HTTP 200 vide indique que la configuration SQLite est lisible. Contrôler DNS, horloge, certificats et accès HTTPS sortant vers GitHub si les téléchargements échouent.
 
-Relancer le script vérifié pour réinstaller les unités, la CLI et l'agent. La version courante et les données restent en place. Un jeton en attente est renouvelé. Pour un binaire corrompu, conserver une sauvegarde et restaurer la version précédente via la CLI si disponible. Ne jamais effacer la base pour réparer un mot de passe.
+## Migration depuis 0.0.1-beta.1
+
+Sauvegardez vos données hors du serveur. L’ancien agent met à jour le panel et sa base mais ne peut pas installer les services système. Même si la nouvelle interface apparaît déjà, exécutez une fois cette commande pour installer les composants signés sans réinitialiser votre compte.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AvenziaPanel/AvenziaPanel-Releases/main/install.sh | sudo bash
+```
+
+En session root sans sudo, utilisez la commande suivante.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AvenziaPanel/AvenziaPanel-Releases/main/install.sh | bash
+```
+
+Contrôlez ensuite `avenziapanel doctor` en root. Le minuteur vérifie les mises à jour toutes les cinq minutes. En cas de besoin, `avenziapanel update rollback` et la confirmation OUI restaurent le panel, les composants et la base de l’instantané précédent. Les modifications ultérieures de cette base seront perdues. Le retour désactive les mises à jour automatiques et laisse les paquets et applications tiers en place.
 
 `sudo avenziapanel uninstall` demande OUI et conserve /var/lib/avenziapanel, /etc/avenziapanel, /var/backups/avenziapanel et l'identité système dédiée. Les anciennes archives contiennent des données sensibles.
 

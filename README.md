@@ -8,7 +8,7 @@ Panneau d’administration Linux auto-hébergé d’Avenzia Group. Visualisez l�
 
 ## Installation
 
-Vérifiez la présence de la [préversion signée](https://github.com/AvenziaPanel/AvenziaPanel-Releases/releases/tag/v0.0.1-beta.1) avant de lancer le script. Prévoyez un accès sudo, curl, IPv4, le port TCP 8443 disponible et un accès HTTPS sortant.
+Vérifiez la présence de la [préversion signée](https://github.com/AvenziaPanel/AvenziaPanel-Releases/releases/tag/v0.0.3-beta.1) avant de lancer le script. Prévoyez un accès sudo, curl, IPv4, le port TCP 8443 disponible et un accès HTTPS sortant.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AvenziaPanel/AvenziaPanel-Releases/main/install.sh | sudo bash
@@ -21,4 +21,20 @@ Le terminal affiche l’URL, l’empreinte TLS et un jeton valable 30 minutes. N
 - [Notes de version](RELEASE.md) · [Historique](CHANGELOG.md)
 - [Clé publique RSA](release.pub) · Empreinte SHA-256 du fichier PEM : `22db7b9781049f9c0a8466d567f0121084a9c7e3c62b5f22c1a88900857a3237`
 
-Les installations consultent les releases publiques toutes les cinq minutes avec un décalage aléatoire. Le canal bêta et les mises à jour automatiques sont actifs par défaut. Les données restent sur le serveur. Aucun compte GitHub n’est requis pour utiliser le panel.
+Les installations consultent les releases publiques toutes les cinq minutes. Le canal bêta et les mises à jour automatiques sont actifs par défaut. Les données restent sur le serveur. Aucun compte GitHub n’est requis pour utiliser le panel.
+
+## Migration depuis 0.0.1-beta.1
+
+Sauvegardez vos données hors du serveur. L’ancien agent met à jour le panel et sa base mais ne peut pas installer les services système. Même si la nouvelle interface apparaît déjà, exécutez une fois cette commande pour installer les composants signés sans réinitialiser votre compte.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AvenziaPanel/AvenziaPanel-Releases/main/install.sh | sudo bash
+```
+
+En session root sans sudo, utilisez la commande suivante.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AvenziaPanel/AvenziaPanel-Releases/main/install.sh | bash
+```
+
+Contrôlez ensuite `avenziapanel doctor` en root. Le minuteur vérifie les mises à jour toutes les cinq minutes. En cas de besoin, `avenziapanel update rollback` et la confirmation OUI restaurent le panel, les composants et la base de l’instantané précédent. Les modifications ultérieures de cette base seront perdues. Le retour désactive les mises à jour automatiques et laisse les paquets et applications tiers en place.

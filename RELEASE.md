@@ -1,28 +1,21 @@
-## Correctif de connexion · 0.0.1-beta.1
+# AvenziaPanel v0.0.3-beta.1
 
-Cette préversion corrige la lecture des cookies de session transmis sur plusieurs en-têtes. L’interface confirme maintenant la session avant de quitter la page de connexion. Si le navigateur ne renvoie pas le cookie, le formulaire donne une indication au lieu de renvoyer en boucle vers la connexion.
+Préversion Debian 12 amd64. La console interactive utilise SSH local. Le gestionnaire suit les opérations, les services autorisés et les sauvegardes. Les intégrations Pterodactyl et Plesk sont expérimentales et soumises à une autorisation root distincte. Aucune application tierce ne s’installe lors de la mise à jour du panel.
 
-Le canal Beta reçoit cette mise à jour automatiquement. Pour la lancer immédiatement, utilisez `sudo avenziapanel update` puis rechargez la page. Connectez-vous avec votre mot de passe habituel. Aucune nouvelle activation ni modification de la base n’est nécessaire.
+Le manifeste signé lie désormais le panel et son agent. Le contrôle des copies Pterodactyl précède leur restauration. Les fichiers de jeu restent à sauvegarder séparément. Plesk exige une machine distante dédiée et une licence officielle. Le déploiement Plesk et le parcours de création d’un jeu depuis Wings restent à valider.
 
-### Fonctionnalités
+## Migration depuis 0.0.1-beta.1
 
-- Tableau de bord en temps réel, processeur, mémoire, stockage et trafic réseau.
-- Comptes internes, rôles cumulables, permissions, sessions révocables et journal d’activité.
-- Activation initiale par jeton à durée limitée, HTTPS et base SQLite locale.
-- Agent de mise à jour distinct, vérification des signatures, sauvegarde et retour à la version précédente.
-
-### Prérequis et installation
-
-Debian 12 amd64 en priorité, avec systemd, apt, sudo, curl, connectivité IPv4, port TCP 8443 libre et au moins 256 Mio de disque libre en plus des données à sauvegarder.
+Sauvegardez vos données hors du serveur. L’ancien agent met à jour le panel et sa base mais ne peut pas installer les services système. Même si la nouvelle interface apparaît déjà, exécutez une fois cette commande pour installer les composants signés sans réinitialiser votre compte.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AvenziaPanel/AvenziaPanel-Releases/main/install.sh | sudo bash
 ```
 
-Consultez le [guide d’installation](https://github.com/AvenziaPanel/AvenziaPanel-Releases/blob/main/INSTALLATION.md) pour inspecter le script, vérifier TLS et activer votre compte. Le mot de passe temporaire est inutilisable sans le jeton de la console.
+En session root sans sudo, utilisez la commande suivante.
 
-### Limites connues
+```bash
+curl -fsSL https://raw.githubusercontent.com/AvenziaPanel/AvenziaPanel-Releases/main/install.sh | bash
+```
 
-Cette bêta ne bénéficie pas d’un audit indépendant. Le certificat initial est autosigné. La langue disponible est le français, les applications du catalogue sont en préparation et ARM64 n’est pas distribué. Un redémarrage coupe temporairement l’accès au panel. Une restauration remplace les données par celles de l’instantané précédent.
-
-Signalez les anomalies sans joindre de jetons, mots de passe, cookies ni données personnelles.
+Contrôlez ensuite `avenziapanel doctor` en root. Le minuteur vérifie les mises à jour toutes les cinq minutes. En cas de besoin, `avenziapanel update rollback` et la confirmation OUI restaurent le panel, les composants et la base de l’instantané précédent. Les modifications ultérieures de cette base seront perdues. Le retour désactive les mises à jour automatiques et laisse les paquets et applications tiers en place.
